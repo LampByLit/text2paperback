@@ -5,6 +5,7 @@ from text2paperback.models import Paragraph, ParagraphKind
 from text2paperback.normalize import looks_like_heading, starts_with_quote
 
 _ATTRIBUTION = re.compile(r"\s[-–—]\s+[A-Za-z]", re.I)
+_OPENING_QUOTE = re.compile(r'^["\u201c\u2018\u00ab]')
 
 
 def _narrow_trigger(text: str, triggers: list[str]) -> bool:
@@ -25,6 +26,18 @@ def _exits_narrow_section(text: str) -> bool:
     if t.startswith("http"):
         return False
     return True
+
+
+def _should_indent_as_block_quote(text: str, cfg: ProcessorConfig) -> bool:
+    """Paragraphs that get left+right inset in the reference layout."""
+    if not cfg.indent_paragraphs_starting_with_quote:
+        return False
+    t = text.strip()
+    if not t:
+        return False
+    if _OPENING_QUOTE.match(t):
+        return True
+    return False
 
 
 def classify_paragraphs(paragraphs: list[str], cfg: ProcessorConfig) -> list[Paragraph]:
@@ -48,6 +61,10 @@ def classify_paragraphs(paragraphs: list[str], cfg: ProcessorConfig) -> list[Par
                 out.append(Paragraph(text=text, kind=ParagraphKind.BODY))
             else:
                 out.append(Paragraph(text=text, kind=ParagraphKind.BLOCK_QUOTE))
+            continue
+
+        if _should_indent_as_block_quote(text, cfg):
+            out.append(Paragraph(text=text, kind=ParagraphKind.BLOCK_QUOTE))
             continue
 
         out.append(Paragraph(text=text, kind=ParagraphKind.BODY))
