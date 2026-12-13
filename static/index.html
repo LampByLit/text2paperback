@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>text2paperback — Lamp by Lit</title>
+    <link rel="icon" href="/static/assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a class="brand" href="https://lampbylit.com/magazine/" target="_blank" rel="noopener">
+        <img class="brand-mark" src="/static/assets/logo.png" alt="&amp;" width="36" height="36" />
+        <span class="brand-name">text2paperback</span>
+      </a>
+    </header>
+
+    <main class="page">
+      <section class="card">
+        <h1 class="title">Raw text → pocket-ready files</h1>
+        <p class="subtitle">
+          Upload or paste book text. Get cleaned <strong>.txt</strong>, formatted
+          <strong>.docx</strong>, and a <strong>cleanup report</strong> (ZIP).
+        </p>
+
+        <form id="form" class="form">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="upload" role="tab">Upload file</button>
+            <button type="button" class="tab" data-tab="paste" role="tab">Paste text</button>
+          </div>
+
+          <div id="panel-upload" class="panel active">
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="file" name="file" accept=".txt,text/plain" />
+              <span class="dropzone-label" id="file-label">Choose a .txt file or drag it here</span>
+            </label>
+          </div>
+
+          <div id="panel-paste" class="panel">
+            <label class="field-label" for="text">Manuscript</label>
+            <textarea
+              id="text"
+              name="text"
+              class="textarea"
+              rows="8"
+              placeholder="Paste raw text here…"
+            ></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary" id="submit">Convert</button>
+          </div>
+          <p class="error" id="error" hidden></p>
+          <p class="status" id="status" hidden></p>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <a href="https://lampbylit.com/magazine/" target="_blank" rel="noopener">Lamp by Lit</a>
+      </footer>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
