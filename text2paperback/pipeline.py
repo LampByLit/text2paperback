@@ -6,6 +6,7 @@ from text2paperback.config import DEFAULT_CONFIG, ProcessorConfig
 from text2paperback.export_docx import paragraphs_to_docx
 from text2paperback.merge import build_paragraphs
 from text2paperback.models import CleanupEvent, ParagraphKind, ProcessResult
+from text2paperback.curly import count_straight_quotes
 from text2paperback.normalize import normalize_unicode
 from text2paperback.quotes import classify_paragraphs
 
@@ -28,6 +29,7 @@ def process_text(raw: str, cfg: ProcessorConfig | None = None) -> ProcessResult:
     rule_counts = Counter(e.rule for e in events)
 
     hyphen_glitch = len(re.findall(r"[a-z]- [a-z]", clean_text))
+    straight_quotes_remaining = count_straight_quotes(clean_text)
 
     report: dict[str, Any] = {
         "summary": {
@@ -37,6 +39,7 @@ def process_text(raw: str, cfg: ProcessorConfig | None = None) -> ProcessResult:
             "block_quote_paragraphs": counts.get(ParagraphKind.BLOCK_QUOTE.value, 0),
             "heading_paragraphs": counts.get(ParagraphKind.HEADING.value, 0),
             "remaining_hyphen_glitch_count": hyphen_glitch,
+            "straight_quotes_remaining": straight_quotes_remaining,
         },
         "cleanup_actions": dict(rule_counts),
         "events": [

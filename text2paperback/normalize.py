@@ -1,6 +1,8 @@
 import re
 import unicodedata
 
+from text2paperback.curly import straight_quotes_to_curly
+
 # Space before common punctuation (PDF extraction artifact)
 _SPACE_BEFORE_PUNCT = re.compile(r' +([,;:.!?)\]}"\u2019\u201d]+)')
 # Stray space before closing curly quote
@@ -42,7 +44,8 @@ _URL = re.compile(r"https?://", re.I)
 
 
 def normalize_paragraph(text: str) -> str:
-    return fix_hyphenation_glitch(normalize_line(text))
+    text = fix_hyphenation_glitch(normalize_line(text))
+    return straight_quotes_to_curly(text)
 
 
 def starts_with_quote(text: str) -> bool:
