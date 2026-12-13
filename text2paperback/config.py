@@ -1,6 +1,11 @@
 from dataclasses import dataclass, field
 
-# PDF-derived: ~57pt each side at 72pt/in
+# Pocketbook trim (inches)
+PAGE_WIDTH_INCH = 4.25
+PAGE_HEIGHT_INCH = 6.87
+PAGE_MARGIN_INCH = 0.6
+
+# PDF-derived block-quote indents: ~57pt each side at 72pt/in
 BLOCK_QUOTE_LEFT_INCH = 0.79
 BLOCK_QUOTE_RIGHT_INCH = 0.75
 

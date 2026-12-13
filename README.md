@@ -37,4 +37,4 @@ Optional env:
 
 ## Google Docs
 
-Set page size, EB Garamond, and line spacing in your template. Open the `.docx` in Google Docs; map paragraph indents to your “block quote” style if needed.
+Each `.docx` uses **4.25″ × 6.87″** page size, **0.6″** margins (adjust in `text2paperback/config.py`), **justified** body and block-quote paragraphs, and **EB Garamond** 11pt. Set **0.8 line spacing** in Google Docs after import if your template uses it.
